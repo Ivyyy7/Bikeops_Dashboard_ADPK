@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard analisis permintaan Bike Sharing berdasarkan data historis UCI">
+<title>BikeOps | Dashboard Bike Sharing</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data-analysis.js" defer></script>
+<script src="js/dashboard.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="assets/logo.svg" alt="" width="46" height="46"><div><strong>BikeOps</strong><small>Dashboard operasional</small></div></div>
+  <div class="source"><b>DATA HISTORIS • 2011–2012</b><span>UCI Bike Sharing | <span id="sourceCount">—</span> observasi harian</span></div>
+</header>
+<main>
+  <section class="page-heading">
+    <div><h1>Permintaan &amp; alokasi armada</h1><p>Pantau permintaan dan rencanakan penempatan sepeda berdasarkan tren serta cuaca.</p></div>
+    <div class="filters" aria-label="Filter dashboard">
+      <label>Bulan laporan<select id="period" disabled></select></label>
+      <label>Kondisi cuaca<select id="weather" disabled><option value="all">Semua kondisi</option><option value="1">Cerah</option><option value="2">Kabut / berawan</option><option value="3">Hujan / salju ringan</option></select></label>
+      <button id="reset" class="secondary" disabled title="Kembalikan ke Desember 2012 dan semua kondisi">Reset</button>
+    </div>
+  </section>
+  <div id="loadStatus" role="status" aria-live="polite" class="load">Memuat data...</div>
+  <section aria-labelledby="kpiTitle">
+    <div class="section-line"><h2 id="kpiTitle">Ringkasan bulan terpilih</h2><p id="context">Target latihan (bukan target resmi)</p></div>
+    <div id="kpis" class="kpi-grid" aria-live="polite"></div>
+  </section>
+  <div class="dashboard-grid">
+    <section class="panel trend">
+      <div class="panel-heading"><div><h2>Tren permintaan bulanan</h2><p id="trendSubtitle">Rata-rata sewa per hari</p></div><div class="legend"><span><i class="legend-line actual"></i>Aktual</span><span><i class="legend-line target"></i>Target 5.000</span></div></div>
+      <div id="trend" class="chart"></div><p id="trendCaption" class="chart-caption"></p>
+    </section>
+    <section class="panel weather">
+      <div class="panel-heading"><div><h2>Permintaan menurut cuaca</h2><p id="weatherSubtitle">Rata-rata per hari</p></div></div>
+      <div id="weatherBars" class="weather-bars"></div><p id="weatherNote" class="chart-caption"></p>
+    </section>
+    <section class="panel users">
+      <div class="panel-heading"><div><h2>Pola pengguna</h2><p id="usersSubtitle">Rata-rata sewa harian</p></div><div class="legend"><span><i class="legend-line actual"></i>Terdaftar</span><span><i class="legend-line casual"></i>Kasual</span></div></div>
+      <div id="userChart" class="chart compact"></div>
+    </section>
+    <section class="panel insights">
+      <h2>Insight untuk keputusan</h2><div class="recommendation" id="recommendation"><b>Redistribusi armada secara fleksibel</b><p>Menunggu data.</p></div>
+      <h3>Dasar rekomendasi</h3><ul id="insights"></ul>
+      <p class="note">Data tidak mencatat armada tersedia atau permintaan yang tidak terpenuhi. Rekomendasi perlu divalidasi.</p>
+    </section>
+  </div>
+  <details class="panel details">
+    <summary>Data dan definisi KPI</summary>
+    <div class="detail-header"><p>Data ringkas bulanan mengikuti filter cuaca dan tahun terpilih. Nilai tanpa observasi ditampilkan sebagai “—”.</p><button id="exportCsv" class="secondary" disabled>Unduh CSV bulan terpilih</button></div>
+    <div class="table-scroll"><table><thead><tr><th scope="col">Bulan</th><th scope="col">Hari</th><th scope="col">Sewa/hari</th><th scope="col">Terdaftar/hari</th><th scope="col">Kasual/hari</th><th scope="col">Hari ≥5.000</th></tr></thead><tbody id="dataTable"></tbody></table></div>
+    <dl><dt>Sewa per hari</dt><dd>Jumlah sewa dibagi jumlah hari pengamatan (target: ≥5.000).</dd><dt>Terdaftar per hari</dt><dd>Jumlah penyewaan terdaftar dibagi jumlah hari (target: ≥4.000).</dd><dt>Kasual per hari</dt><dd>Jumlah penyewaan kasual dibagi jumlah hari (target: ≥900).</dd><dt>Hari ≥5.000 sewa</dt><dd>Hari dengan minimal 5.000 sewa dibagi jumlah hari pengamatan × 100% (target: ≥70%).</dd><dt>Status</dt><dd>Memenuhi: aktual ≥ target; perhatian: aktual ≥80% target tetapi belum mencapai target; kritis: aktual di bawah 80% target. Selisih = aktual − target. Semua target merupakan asumsi latihan.</dd></dl>
+  </details>
+  <footer><div>Definisi KPI tersedia di atas • Sumber: <a href="https://doi.org/10.24432/C5W894" target="_blank" rel="noopener noreferrer">UCI Bike Sharing (day.csv)</a> • CC BY 4.0</div><div>Data s.d. 31 Desember 2012 • Desain 18 Desember 2026</div></footer>
+</main>
+<noscript>Aktifkan JavaScript untuk menghitung data dan menampilkan visualisasi.</noscript>
+</body>
+</html>
